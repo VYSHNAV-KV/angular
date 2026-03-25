@@ -1,0 +1,24 @@
+<h2>Guardian Details</h2>
+
+<form [formGroup]="guardianForm" (ngSubmit)="onSubmit()">
+
+  <input type="text" formControlName="fatherName" placeholder="Father Name">
+  <div *ngIf="guardianForm.get('fatherName')?.invalid && guardianForm.get('fatherName')?.touched">
+    Father name is required
+  </div>
+
+  <input type="text" formControlName="motherName" placeholder="Mother Name">
+  <div *ngIf="guardianForm.get('motherName')?.invalid && guardianForm.get('motherName')?.touched">
+    Mother name is required
+  </div>
+
+  <input type="text" formControlName="phone" placeholder="Phone Number">
+  <div *ngIf="guardianForm.get('phone')?.errors?.['noZero']">
+  Phone should not start with 0
+ </div>
+
+  <button type="submit" [disabled]="guardianForm.invalid">
+    Submit
+  </button>
+
+</form>

@@ -1,0 +1,122 @@
+<h3>Add New Student</h3>
+
+<form #studentForm="ngForm" (ngSubmit)="addStudent(studentForm)">
+  
+  <input 
+    type="text" 
+    name="name"
+    placeholder="Name" 
+    [(ngModel)]="newStudentName"
+    required
+    #name="ngModel">
+
+  <div *ngIf="name.invalid && name.touched" style="color:red">
+    Name is required
+  </div>
+
+  <input 
+    type="number" 
+    name="age"
+    placeholder="Age" 
+    [(ngModel)]="newStudentAge"
+    required
+    min="1"
+    #age="ngModel">
+
+  <div *ngIf="age.invalid && age.touched" style="color:red">
+    Valid age required
+  </div>
+
+  <input 
+    type="text" 
+    name="grade"
+    placeholder="Grade" 
+    [(ngModel)]="newStudentGrade"
+    required
+    #grade="ngModel">
+
+  <div *ngIf="grade.invalid && grade.touched" style="color:red">
+    Grade is required
+  </div>
+
+  <button type="submit" [disabled]="studentForm.invalid">
+    Add Student
+  </button>
+
+</form>
+
+<hr>
+
+<!-- 🔽 Student Table View -->
+<h2>Student List</h2>
+<br>
+<h3>Filter by Grade</h3>
+<input 
+  type="text" 
+  [(ngModel)]="gradeFilterText" 
+  placeholder="Enter grade (A, B, A+)">
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Grade</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let student of students | gradeFilter:gradeFilterText"
+    [style.background-color]="student.isTopper ? highlightColor : ''">
+      
+      <!-- number pipe -->
+      <td>{{ student.id | number:'1.0-0' }}</td>
+
+      <!-- titlecase pipe -->
+      <td>{{ student.name | titlecase }}</td>
+
+      <!-- number pipe -->
+      <td>{{ student.age | number }}</td>
+
+      <!-- uppercase pipe -->
+      <td>{{ student.grade | uppercase }}</td>
+
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+
+<!-- 🔽 Built-in Pipes Demo Section -->
+<h3>Pipe Examples</h3>
+
+<!-- Date Pipe -->
+<p><b>Today Date:</b> {{ today | date:'fullDate' }}</p>
+
+<p><b>Short Date:</b> {{ today | date:'short' }}</p>
+
+<!-- Currency Pipe -->
+<p><b>Fees:</b> {{ fees | currency:'INR' }}</p>
+
+<!-- Percent Pipe -->
+<p><b>Attendance:</b> {{ attendance | percent }}</p>
+
+<!-- Slice Pipe -->
+<p><b>First 2 Students:</b></p>
+<ul>
+  <li *ngFor="let s of students | slice:0:2">
+    {{ s.name | titlecase }}
+  </li>
+</ul>
+
+<!-- JSON Pipe -->
+<p><b>Students JSON:</b></p>
+<pre>{{ students | json }}</pre>
+
+<hr>
+
+<!-- Navigation Button -->
+<button routerLink="/guardian">
+  Add Guardian Details
+</button>
